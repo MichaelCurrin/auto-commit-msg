@@ -14,6 +14,9 @@ The pre-built binaries are added to releases on GitHub so you can install them w
 
 Run the command below to install (or update to the latest).
 
+> [!NOTE]
+> If you prefer to not run the scripts by URl below, you can download the binaries yourself from the latest release [here](https://github.com/MichaelCurrin/auto-commit-msg/releases) and put them in the appropriate directory and with executable permissions.
+
 ### macOS and Linux
 
 ```sh
@@ -28,10 +31,10 @@ curl -fsSL https://raw.githubusercontent.com/MichaelCurrin/auto-commit-msg/refs/
 
 ### Windows PowerShell
 
-**Warning this is untested**
+**Warning this is untested**. If you are a PowerShell user, please contribute to update this document with appropriate command or remove this comment.
 
 ```powershell
-iwr https://github.com/username/repo/releases/latest/download/install.ps1 -useb | iex
+iwr https://github.com/MichaelCurrin/auto-commit-msg/releases/latest/download/install.ps1 -useb | iex
 ```
 
 ## Setup as a hook
