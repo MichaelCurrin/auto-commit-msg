@@ -42,7 +42,7 @@
     "@types/vscode": "^1.116.0",
     "@typescript-eslint/eslint-plugin": "^8.12.2",
     "@typescript-eslint/parser": "^8.12.2",
-    "@vscode/vsce": "^3.9.1",
+    "@vscode/vsce": "^4.1.1",
     "eslint": "^8.57.1",
     "mocha": "^11.4.0",
     "nyc": "^17.1.0",
