@@ -8,7 +8,7 @@ export const AGGREGATE_MIN = 5;
 export const ROOT = "repo root";
 
 export const NO_LINES_MSG = `\
-Unable to generate message as no changes files can be seen.
+Unable to generate message as no changed files can be seen.
 Try saving your files or stage any new (untracked) files.\
 `;
 

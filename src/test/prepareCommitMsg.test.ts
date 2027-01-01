@@ -806,6 +806,24 @@ describe("Prepare commit message", function () {
         );
       });
 
+      it("replaces a repeated generated description", function () {
+        const autoMsgPieces: ConvCommitMsg = {
+          typePrefix: CONVENTIONAL_TYPE.FEAT,
+          description: "create package2.xml and compare_nodes.js",
+        };
+
+        const oldMsgPieces: MsgPieces = {
+          customPrefix: "",
+          typePrefix: "feat",
+          description: "create compare_nodes.js",
+        };
+
+        assert.strictEqual(
+          _joinOldAndNew(autoMsgPieces, oldMsgPieces),
+          "feat: create package2.xml and compare_nodes.js",
+        );
+      });
+
       it("uses a generated description, but keeps the type from the old message", function () {
         const autoMsgPieces: ConvCommitMsg = {
           typePrefix: CONVENTIONAL_TYPE.CHORE,

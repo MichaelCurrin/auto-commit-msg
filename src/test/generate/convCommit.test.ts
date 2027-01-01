@@ -163,6 +163,18 @@ describe("Test #ConventionalCommit class for path-based conventional commit logi
         true,
       );
       assert.strictEqual(
+        new ConventionalCommit("testing/foo.js").isTestRelated(),
+        true,
+      );
+      assert.strictEqual(
+        new ConventionalCommit("test_feature/foo.js").isTestRelated(),
+        true,
+      );
+      assert.strictEqual(
+        new ConventionalCommit("abc_test/foo.js").isTestRelated(),
+        false,
+      );
+      assert.strictEqual(
         new ConventionalCommit("spec/foo.js").isTestRelated(),
         true,
       );

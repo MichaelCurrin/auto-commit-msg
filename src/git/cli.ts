@@ -79,7 +79,7 @@ async function _diffIndex(
     debug(`stderr for 'git ${DIFF_INDEX_CMD}' command:`, stderr);
   }
 
-  const lines = stdout.split("\n");
+  const lines = stdout.split(/\r?\n/);
 
   return lines.filter(line => line !== "");
 }

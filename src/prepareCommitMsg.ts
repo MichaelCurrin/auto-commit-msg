@@ -203,10 +203,22 @@ export function _joinOldAndNew(
     typePrefix = autoMsgPieces.typePrefix;
   }
 
-  const descResult = _joinWithSpace(
-    autoMsgPieces.description,
-    oldMsgPieces.description,
-  );
+  const autoDesc = autoMsgPieces.description.trim();
+  const oldDesc = oldMsgPieces.description.trim();
+  const autoDescTail = autoDesc.replace(/^\S+\s*/, "");
+  const oldDescTail = oldDesc.replace(/^\S+\s*/, "");
+  const generatedDescWasRepeated =
+    Boolean(oldDesc) &&
+    (autoDesc === oldDesc ||
+      autoDesc.includes(oldDesc) ||
+      oldDesc.includes(autoDesc) ||
+      (Boolean(autoDescTail) &&
+        Boolean(oldDescTail) &&
+        (autoDescTail.includes(oldDescTail) ||
+          oldDescTail.includes(autoDescTail))));
+  const descResult = generatedDescWasRepeated
+    ? autoDesc
+    : _joinWithSpace(autoDesc, oldDesc);
 
   if (!typePrefix) {
     return descResult;
