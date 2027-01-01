@@ -11,6 +11,7 @@ import {
   _combineOldAndNew,
   _formatMsg,
   _generateMsgWithOld,
+  _joinDescriptions,
   _joinOldAndNew,
   _joinWithSpace,
   _msgCount,
@@ -42,6 +43,25 @@ describe("Join strings cleanly", function () {
     it("returns the first string if they are identical, ignoring spaces", function () {
       assert.strictEqual(_joinWithSpace("abc def", "abc def"), "abc def");
       assert.strictEqual(_joinWithSpace("abc def", " abc def "), "abc def");
+    });
+  });
+
+  describe("#_joinDescriptions", function () {
+    it("keeps a generated description when it contains the old text", function () {
+      assert.strictEqual(
+        _joinDescriptions(
+          "create package2.xml and compare_nodes.js",
+          "create compare_nodes.js",
+        ),
+        "create package2.xml and compare_nodes.js",
+      );
+    });
+
+    it("combines distinct descriptions", function () {
+      assert.strictEqual(
+        _joinDescriptions("update foo.txt", "xyz"),
+        "update foo.txt xyz",
+      );
     });
   });
 });

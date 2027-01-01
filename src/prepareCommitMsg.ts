@@ -174,6 +174,43 @@ export function _formatMsg(convCommitMsg: ConvCommitMsg) {
 }
 
 /**
+ * Join a generated description with an existing description.
+ *
+ * If the existing description contains the generated file text, or vice versa,
+ * keep the more complete generated description instead of appending duplicates.
+ */
+export function _joinDescriptions(autoDesc: string, oldDesc: string): string {
+  autoDesc = autoDesc.trim();
+  oldDesc = oldDesc.trim();
+
+  if (!oldDesc) {
+    return autoDesc;
+  }
+
+  if (autoDesc === oldDesc) {
+    return autoDesc;
+  }
+
+  if (autoDesc.includes(oldDesc) || oldDesc.includes(autoDesc)) {
+    return autoDesc;
+  }
+
+  const getTextAfterAction = (desc: string) => desc.replace(/^\S+\s*/, "");
+  const autoText = getTextAfterAction(autoDesc);
+  const oldText = getTextAfterAction(oldDesc);
+
+  if (
+    autoText &&
+    oldText &&
+    (autoText.includes(oldText) || oldText.includes(autoText))
+  ) {
+    return autoDesc;
+  }
+
+  return _joinWithSpace(autoDesc, oldDesc);
+}
+
+/**
  * Generate a new commit message and format it as a string.
  *
  * @param lines An array of values describing file change from Git output.
@@ -203,22 +240,10 @@ export function _joinOldAndNew(
     typePrefix = autoMsgPieces.typePrefix;
   }
 
-  const autoDesc = autoMsgPieces.description.trim();
-  const oldDesc = oldMsgPieces.description.trim();
-  const autoDescTail = autoDesc.replace(/^\S+\s*/, "");
-  const oldDescTail = oldDesc.replace(/^\S+\s*/, "");
-  const generatedDescWasRepeated =
-    Boolean(oldDesc) &&
-    (autoDesc === oldDesc ||
-      autoDesc.includes(oldDesc) ||
-      oldDesc.includes(autoDesc) ||
-      (Boolean(autoDescTail) &&
-        Boolean(oldDescTail) &&
-        (autoDescTail.includes(oldDescTail) ||
-          oldDescTail.includes(autoDescTail))));
-  const descResult = generatedDescWasRepeated
-    ? autoDesc
-    : _joinWithSpace(autoDesc, oldDesc);
+  const descResult = _joinDescriptions(
+    autoMsgPieces.description,
+    oldMsgPieces.description,
+  );
 
   if (!typePrefix) {
     return descResult;
