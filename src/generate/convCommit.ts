@@ -84,10 +84,14 @@ export class ConventionalCommit {
     const name = this.name;
     const segments = dir.split("/");
 
+    // Test directories must start at a segment, but names such as
+    // "contest" or "abc_test" must not be mistaken for test directories.
+    if (segments.some(seg => /^test/i.test(seg))) {
+      return true;
+    }
+
     // Check for test-related directories at any level.
     const testDirs = [
-      "test",
-      "tests",
       "spec",
       "unit",
       "unit_tests",

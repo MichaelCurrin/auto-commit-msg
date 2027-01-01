@@ -11,6 +11,7 @@ import {
   _combineOldAndNew,
   _formatMsg,
   _generateMsgWithOld,
+  _joinDescriptions,
   _joinOldAndNew,
   _joinWithSpace,
   _msgCount,
@@ -42,6 +43,25 @@ describe("Join strings cleanly", function () {
     it("returns the first string if they are identical, ignoring spaces", function () {
       assert.strictEqual(_joinWithSpace("abc def", "abc def"), "abc def");
       assert.strictEqual(_joinWithSpace("abc def", " abc def "), "abc def");
+    });
+  });
+
+  describe("#_joinDescriptions", function () {
+    it("keeps a generated description when it contains the old text", function () {
+      assert.strictEqual(
+        _joinDescriptions(
+          "create package2.xml and compare_nodes.js",
+          "create compare_nodes.js",
+        ),
+        "create package2.xml and compare_nodes.js",
+      );
+    });
+
+    it("combines distinct descriptions", function () {
+      assert.strictEqual(
+        _joinDescriptions("update foo.txt", "xyz"),
+        "update foo.txt xyz",
+      );
     });
   });
 });
@@ -803,6 +823,24 @@ describe("Prepare commit message", function () {
         assert.strictEqual(
           _joinOldAndNew(autoMsgPieces, oldMsgPieces),
           "chore: update .editorconfig foo the bar",
+        );
+      });
+
+      it("replaces a repeated generated description", function () {
+        const autoMsgPieces: ConvCommitMsg = {
+          typePrefix: CONVENTIONAL_TYPE.FEAT,
+          description: "create package2.xml and compare_nodes.js",
+        };
+
+        const oldMsgPieces: MsgPieces = {
+          customPrefix: "",
+          typePrefix: "feat",
+          description: "create compare_nodes.js",
+        };
+
+        assert.strictEqual(
+          _joinOldAndNew(autoMsgPieces, oldMsgPieces),
+          "feat: create package2.xml and compare_nodes.js",
         );
       });
 
