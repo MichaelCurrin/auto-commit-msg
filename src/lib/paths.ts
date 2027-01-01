@@ -111,13 +111,21 @@ export function humanList(paths: string[]) {
   if (!paths.length) {
     throw new Error("Expected at least one path, got zero");
   }
-  paths = paths.map(path => friendlyFile(path));
 
-  if (paths.length === 1) {
-    return paths[0];
+  const basenameCounts = new Map<string, number>();
+  for (const filePath of paths) {
+    const basename = splitPath(filePath).name;
+    basenameCounts.set(basename, (basenameCounts.get(basename) || 0) + 1);
   }
 
-  return _join(paths);
+  const files = paths.map(filePath => {
+    const basename = splitPath(filePath).name;
+    return (basenameCounts.get(basename) || 0) > 1
+      ? quoteForSpaces(filePath)
+      : friendlyFile(filePath);
+  });
+
+  return _join(files);
 }
 
 /**
