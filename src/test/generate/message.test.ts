@@ -197,6 +197,23 @@ describe("Generate description for a few changed files which each get named", fu
         ]),
         "update fizz.js and buzz.ts",
       );
+
+      assert.strictEqual(
+        namedFilesDesc([
+          { x: "M", from: "docs/abc.md", y: " ", to: "" },
+          { x: "M", from: "abc.md", y: " ", to: "" },
+          { x: "M", from: "other.md", y: " ", to: "" },
+        ]),
+        "update docs/abc.md, abc.md and other.md",
+      );
+
+      assert.strictEqual(
+        namedFilesDesc([
+          { x: "M", from: "docs/fizz.md", y: " ", to: "" },
+          { x: "M", from: "fuzz.md", y: " ", to: "" },
+        ]),
+        "update fizz.md and fuzz.md",
+      );
     });
 
     it("return a commit message for more than two files", function () {
